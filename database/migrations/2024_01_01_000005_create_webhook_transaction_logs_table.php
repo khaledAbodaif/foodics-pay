@@ -18,8 +18,6 @@ return new class extends Migration
             $table->text('message');
             $table->text('payload');
             $table->timestamps();
-
-            $table->index('message');
         });
     }
 
