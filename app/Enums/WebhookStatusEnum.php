@@ -10,4 +10,3 @@ enum WebhookStatusEnum: string
     case Failed = 'failed';
     case Partial = 'partial';
 }
-
