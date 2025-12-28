@@ -25,7 +25,7 @@ class FoodicsBankWebhookParserTest extends TestCase
     public function test_parser_can_parse_valid_foodics_webhook_line(): void
     {
         $bank = Bank::factory()->foodics()->create();
-        $payload = "20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81";
+        $payload = '20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81';
         $webhook = \App\Models\Webhook::factory()->foodics()->withPayload($payload)->create();
 
         $webhookDTO = WebhookDTO::from([
@@ -72,7 +72,7 @@ class FoodicsBankWebhookParserTest extends TestCase
     public function test_parser_handles_invalid_format_as_fail_transaction(): void
     {
         $bank = Bank::factory()->foodics()->create();
-        $payload = "invalid format";
+        $payload = 'invalid format';
         $webhook = \App\Models\Webhook::factory()->foodics()->withPayload($payload)->create();
 
         $webhookDTO = WebhookDTO::from([
@@ -112,7 +112,7 @@ class FoodicsBankWebhookParserTest extends TestCase
     public function test_parser_handles_invalid_amount_format(): void
     {
         $bank = Bank::factory()->foodics()->create();
-        $payload = "20250615,invalid#202506159000001#note/test";
+        $payload = '20250615,invalid#202506159000001#note/test';
         $webhook = \App\Models\Webhook::factory()->foodics()->withPayload($payload)->create();
 
         $webhookDTO = WebhookDTO::from([
@@ -130,7 +130,7 @@ class FoodicsBankWebhookParserTest extends TestCase
     public function test_parser_handles_invalid_meta_format(): void
     {
         $bank = Bank::factory()->foodics()->create();
-        $payload = "20250615,156.50#202506159000001#note";
+        $payload = '20250615,156.50#202506159000001#note';
         $webhook = \App\Models\Webhook::factory()->foodics()->withPayload($payload)->create();
 
         $webhookDTO = WebhookDTO::from([
@@ -145,4 +145,3 @@ class FoodicsBankWebhookParserTest extends TestCase
         $this->assertTrue($result->hasFailTransaction());
     }
 }
-

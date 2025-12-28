@@ -94,7 +94,7 @@ class LargeWebhookProcessingTest extends TestCase
         );
 
         $queries = \DB::getQueryLog();
-        $insertQueries = array_filter($queries, fn($query) => stripos($query['query'], 'insert') !== false);
+        $insertQueries = array_filter($queries, fn ($query) => stripos($query['query'], 'insert') !== false);
 
         $webhook->refresh();
         $transactionCount = Transaction::where('webhook_id', $webhook->id)->count();
@@ -102,7 +102,7 @@ class LargeWebhookProcessingTest extends TestCase
         // Should use bulk insertion - number of insert queries should be much less than transaction count
         // Ideally 1 insert queries for all transactions or chunks count
         $this->assertEquals(1, count($insertQueries),
-            "Used ".count($insertQueries)." insert queries for {$transactionCount} transactions. Should use bulk insertion."
+            'Used '.count($insertQueries)." insert queries for {$transactionCount} transactions. Should use bulk insertion."
         );
 
         \DB::disableQueryLog();
@@ -112,7 +112,7 @@ class LargeWebhookProcessingTest extends TestCase
     {
         $bank = Bank::factory()->foodics()->create();
         $fileContent = File::get($this->filePath);
-        $fileContent .= "20250615156#202506159000999#note/debt payment march/internal_reference/A462JE81";
+        $fileContent .= '20250615156#202506159000999#note/debt payment march/internal_reference/A462JE81';
         $webhook = Webhook::factory()->foodics()->withPayload($fileContent)->create();
 
         $job = new ProcessWebhookJob($webhook->id);
@@ -134,4 +134,3 @@ class LargeWebhookProcessingTest extends TestCase
         $this->assertEquals(1, $failTransactionCount);
     }
 }
-

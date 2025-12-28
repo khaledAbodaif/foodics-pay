@@ -40,4 +40,3 @@ class TransactionFactory extends Factory
         ];
     }
 }
-

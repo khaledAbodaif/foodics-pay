@@ -98,4 +98,3 @@ class WebhookFactory extends Factory
         ]);
     }
 }
-

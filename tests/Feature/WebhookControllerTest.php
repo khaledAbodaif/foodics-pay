@@ -11,7 +11,7 @@ class WebhookControllerTest extends TestCase
     {
         Bank::factory()->foodics()->create();
 
-        $payload = "20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81";
+        $payload = '20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81';
 
         $response = $this->call('POST', '/api/v1/webhooks/foodics', [], [], [], [
             'CONTENT_TYPE' => 'text/plain',
@@ -31,7 +31,7 @@ class WebhookControllerTest extends TestCase
     {
         Bank::factory()->foodics()->create();
 
-        $payload = "20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81";
+        $payload = '20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81';
 
         $this->call('POST', '/api/v1/webhooks/foodics', [], [], [], [
             'CONTENT_TYPE' => 'text/plain',
@@ -48,7 +48,7 @@ class WebhookControllerTest extends TestCase
         Bank::factory()->foodics()->create();
         Bank::factory()->acme()->create();
 
-        $payload = "test payload";
+        $payload = 'test payload';
 
         $response = $this->call('POST', '/api/v1/webhooks/acme', [], [], [], [
             'CONTENT_TYPE' => 'text/plain',
@@ -75,4 +75,3 @@ class WebhookControllerTest extends TestCase
         ]);
     }
 }
-

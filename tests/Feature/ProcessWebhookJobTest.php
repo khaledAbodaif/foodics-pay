@@ -30,7 +30,7 @@ class ProcessWebhookJobTest extends TestCase
     public function test_process_webhook_job_processes_valid_payload(): void
     {
         $bank = Bank::factory()->foodics()->create();
-        $payload = "20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81";
+        $payload = '20250615,156.50#202506159000001#note/debt payment march/internal_reference/A462JE81';
         $webhook = Webhook::factory()->foodics()->withPayload($payload)->create();
 
         $job = new ProcessWebhookJob($webhook->id);
@@ -62,4 +62,3 @@ class ProcessWebhookJobTest extends TestCase
         }
     }
 }
-
