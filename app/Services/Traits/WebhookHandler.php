@@ -2,7 +2,7 @@
 
 namespace App\Services\Traits;
 
-use App\Contracts\Services\BankServiceInterface;
+use App\Contracts\Banks\BankServiceInterface;
 use App\DTOs\TransactionsListDTO;
 use App\DTOs\WebhookDTO;
 use App\Enums\WebhookStatusEnum;

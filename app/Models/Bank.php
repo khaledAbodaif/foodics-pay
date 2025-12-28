@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Contracts\Services\BankServiceInterface;
+use App\Contracts\Banks\BankServiceInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
