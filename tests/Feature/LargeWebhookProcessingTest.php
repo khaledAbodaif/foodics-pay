@@ -133,4 +133,30 @@ class LargeWebhookProcessingTest extends TestCase
         $this->assertTrue($webhook->has_error);
         $this->assertEquals(1, $failTransactionCount);
     }
+
+    public function test_acme_bank_webhook_handles_mixed_valid_and_failed_transactions(): void
+    {
+        $bank = Bank::factory()->acme()->create();
+        $fileContent = "156,50//202506159000001//20250615\n";
+        $fileContent .= '156,50//202506159000001';
+        $webhook = Webhook::factory()->acme()->withPayload($fileContent)->create();
+
+        $job = new ProcessWebhookJob($webhook->id);
+        $job->handle(
+            $this->app->make(WebhookServiceInterface::class),
+            $this->app->make(WalletServiceInterface::class)
+        );
+
+        $webhook->refresh();
+
+        // Should complete successfully even if some transactions fail
+        $this->assertEquals(WebhookStatusEnum::Done, $webhook->status);
+
+        // Should have both valid transactions and potentially failed transaction logs
+        $transactionCount = Transaction::where('webhook_id', $webhook->id)->count();
+        $failTransactionCount = WebhookTransactionLog::where('webhook_id', $webhook->id)->count();
+        $this->assertEquals(1, $transactionCount);
+        $this->assertTrue($webhook->has_error);
+        $this->assertEquals(1, $failTransactionCount);
+    }
 }
