@@ -36,7 +36,7 @@ class WalletService implements WalletServiceInterface
 
         $this->handleFailTransaction($transactionsList);
 
-        $this->webhookService->updateProcessWebhookStatus($webhookDTO->getId(), WebhookStatusEnum::Done);
+        $this->webhookService->updateProcessWebhookStatus($webhookDTO->id, WebhookStatusEnum::Done, $transactionsList->hasFailTransaction());
 
     }
 }
