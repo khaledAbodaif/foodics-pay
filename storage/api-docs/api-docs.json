@@ -15,6 +15,113 @@
         }
     ],
     "paths": {
+        "/api/v1/payments/{bank}": {
+            "post": {
+                "tags": [
+                    "Payments"
+                ],
+                "summary": "Send payment",
+                "description": "Generates payment XML for the specified bank based on the payment request data.",
+                "operationId": "ee181a2879ec1c8a6e6acb18b6d2f8dd",
+                "parameters": [
+                    {
+                        "name": "bank",
+                        "in": "path",
+                        "description": "Bank identifier (e.g., foodics, acme)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "foodics"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Payment request data",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "reference": {
+                                        "type": "string",
+                                        "example": "PAY-2025-001"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 156.5
+                                    },
+                                    "currency": {
+                                        "type": "string",
+                                        "example": "SAR"
+                                    },
+                                    "senderAccountNumber": {
+                                        "type": "string",
+                                        "example": "1234567890"
+                                    },
+                                    "receiverBankCode": {
+                                        "type": "string",
+                                        "example": "ACME"
+                                    },
+                                    "receiverAccountNumber": {
+                                        "type": "string",
+                                        "example": "9876543210"
+                                    },
+                                    "beneficiaryName": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "notes": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "Payment for invoice 123"
+                                        ]
+                                    },
+                                    "paymentType": {
+                                        "type": "string",
+                                        "example": "1",
+                                        "nullable": true
+                                    },
+                                    "chargeDetails": {
+                                        "type": "string",
+                                        "example": "SHA",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Payment XML generated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "xml": {
+                                            "type": "string",
+                                            "example": "<?xml version=\"1.0\" encoding=\"utf-8\"?><PaymentRequestMessage>...</PaymentRequestMessage>"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Bank not found"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
         "/api/v1/webhooks/{bank}": {
             "post": {
                 "tags": [
@@ -70,6 +177,10 @@
         }
     },
     "tags": [
+        {
+            "name": "Payments",
+            "description": "Payments"
+        },
         {
             "name": "Webhooks",
             "description": "Webhooks"
