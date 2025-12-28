@@ -3,51 +3,22 @@
 namespace App\Services\Banks\FoodicsBank;
 
 use App\Contracts\Banks\BankWebhookParserInterface;
-use App\DTOs\FailTransactionDTO;
-use App\DTOs\TransactionsListDTO;
 use App\DTOs\ValidTransactionDTO;
 use App\DTOs\WebhookDTO;
+use App\Services\Banks\AbstractWebhookParser;
 
-class FoodicsBankWebhookParser implements BankWebhookParserInterface
+class FoodicsBankWebhookParser extends AbstractWebhookParser implements BankWebhookParserInterface
 {
     private const MAIN_DELIMITER = '#';
 
     private const KV_DELIMITER = '/';
-
-    public function __construct(
-        private readonly TransactionsListDTO $transactionsList
-    ) {}
-
-    public function parse(WebhookDTO $webhookDTO): TransactionsListDTO
-    {
-        $lines = array_filter(explode(PHP_EOL, $webhookDTO->payload));
-
-        foreach ($lines as $line) {
-            if (empty(trim($line))) {
-                continue;
-            }
-            try {
-                $this->transactionsList->addValidTransaction($this->parseLine($line, $webhookDTO));
-
-            } catch (\Throwable $e) {
-                $this->transactionsList->addFailTransaction(new FailTransactionDTO(
-                    webhookId: $webhookDTO->id,
-                    bankId: $webhookDTO->getBankRelation()->id,
-                    payload: $line,
-                    message: $e->getMessage()
-                ));
-            }
-        }
-
-        return $this->transactionsList;
-    }
 
     /**
      * Parse a single transaction line.
      *
      * @throws \Exception
      */
-    private function parseLine(string $line, WebhookDTO $webhookDTO): ValidTransactionDTO
+    protected function parseLine(string $line, WebhookDTO $webhookDTO): ValidTransactionDTO
     {
         $parts = explode(self::MAIN_DELIMITER, $line);
         if (count($parts) < 3) {
@@ -91,23 +62,6 @@ class FoodicsBankWebhookParser implements BankWebhookParserInterface
         $amount = $this->parseAmount($amountString);
 
         return [trim($parts[0]), $amount];
-    }
-
-    /**
-     * Parse amount ensuring 2 decimal places.
-     *
-     * @throws \InvalidArgumentException
-     */
-    private function parseAmount(string $amount): string
-    {
-
-        if (! is_numeric($amount)) {
-            throw new \InvalidArgumentException(
-                "Invalid amount format: {$amount}"
-            );
-        }
-
-        return number_format((float) $amount, 2, '.', '');
     }
 
     /**
