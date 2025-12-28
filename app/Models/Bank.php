@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Contracts\Services\BankServiceInterface;
 use Illuminate\Database\Eloquent\Model;
 
 class Bank extends Model
@@ -19,13 +20,21 @@ class Bank extends Model
 
     /**
      * Get an instance of the service class.
+     *
+     * @throws \RuntimeException
      */
-    public function getInstance(): object
+    public function getInstance(): BankServiceInterface
     {
         if (! class_exists($this->service_class)) {
             throw new \RuntimeException("Service class {$this->service_class} does not exist.");
         }
 
-        return app($this->service_class);
+        $instance = app($this->service_class);
+
+        if (! $instance instanceof BankServiceInterface) {
+            throw new \RuntimeException("Service class {$this->service_class} must implement BankServiceInterface.");
+        }
+
+        return $instance;
     }
 }
