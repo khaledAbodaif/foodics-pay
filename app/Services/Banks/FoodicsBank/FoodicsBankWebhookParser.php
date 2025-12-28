@@ -33,7 +33,7 @@ class FoodicsBankWebhookParser implements BankWebhookParserInterface
                 $this->transactionsList->addFailTransaction(new FailTransactionDTO(
                     webhookId: $webhookDTO->id,
                     bankId: $webhookDTO->getBankRelation()->id,
-                    payload: $webhookDTO->payload,
+                    payload: $line,
                     message: $e->getMessage()
                 ));
             }
