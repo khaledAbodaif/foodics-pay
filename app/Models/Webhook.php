@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\WebhookStatusEnum;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Webhook extends Model
@@ -48,5 +49,25 @@ class Webhook extends Model
     public function webhookTransactionLogs(): HasMany
     {
         return $this->hasMany(WebhookTransactionLog::class);
+    }
+
+    /**
+     * Get the transactions for the webhook.
+     *
+     * @return HasMany<Transaction>
+     */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    /**
+     * Get the bank that owns the webhook.
+     *
+     * @return BelongsTo<Bank, Webhook>
+     */
+    public function bankRelation(): BelongsTo
+    {
+        return $this->belongsTo(Bank::class, 'bank', 'key');
     }
 }

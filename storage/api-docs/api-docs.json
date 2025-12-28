@@ -1,0 +1,78 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Foodics Pay API",
+        "description": "API documentation for Foodics Pay - Online wallet application for receiving and sending money",
+        "contact": {
+            "name": "Foodics Pay API Support"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/",
+            "description": "API Server"
+        }
+    ],
+    "paths": {
+        "/api/v1/webhooks/{bank}": {
+            "post": {
+                "tags": [
+                    "Webhooks"
+                ],
+                "summary": "Store webhook",
+                "description": "Receives and stores webhook payloads from banks. The payload format varies by bank type.",
+                "operationId": "339577335db0f17745e317076636f208",
+                "parameters": [
+                    {
+                        "name": "bank",
+                        "in": "path",
+                        "description": "Bank identifier (e.g., foodics, acme)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "foodics"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Webhook payload. Format depends on bank type.",
+                    "required": true,
+                    "content": {
+                        "text/plain": {
+                            "schema": {
+                                "description": "Raw webhook payload. For Foodics Bank: Date,Amount#Reference#key/value pairs. For Acme Bank: Amount//Reference//Date",
+                                "type": "string",
+                                "example": "20250615156,50#202506159000001#note/debt payment march/internal_reference/A462JE81"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Webhook stored successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Webhooks",
+            "description": "Webhooks"
+        }
+    ]
+}
