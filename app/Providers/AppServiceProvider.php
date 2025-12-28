@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Contracts\Banks\BankWebhookParserInterface;
+use App\Contracts\Banks\PaymentRequestBuilderInterface;
 use App\Contracts\Repositories\TransactionRepositoryInterface;
 use App\Contracts\Repositories\WebhookRepositoryInterface;
 use App\Contracts\Repositories\WebhookTransactionLogRepositoryInterface;
@@ -15,6 +16,7 @@ use App\Services\Banks\AcmeBank\AcmeBankService;
 use App\Services\Banks\AcmeBank\AcmeBankWebhookParser;
 use App\Services\Banks\FoodicsBank\FoodicsBankService;
 use App\Services\Banks\FoodicsBank\FoodicsBankWebhookParser;
+use App\Services\Banks\XmlPaymentRequestBuilder;
 use App\Services\WalletService;
 use App\Services\WebhookService;
 use Illuminate\Support\ServiceProvider;
@@ -34,6 +36,8 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->when(FoodicsBankService::class)->needs(BankWebhookParserInterface::class)->give(FoodicsBankWebhookParser::class);
         $this->app->when(AcmeBankService::class)->needs(BankWebhookParserInterface::class)->give(AcmeBankWebhookParser::class);
+
+        $this->app->bind(PaymentRequestBuilderInterface::class, XmlPaymentRequestBuilder::class);
 
     }
 
