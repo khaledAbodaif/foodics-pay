@@ -15,12 +15,12 @@ class Transaction extends Model
     protected $fillable = [
         'uuid',
         'bank_id',
+        'webhook_id',
         'reference',
-        'internal_reference',
         'amount',
-        'currency',
         'transaction_date',
         'amount_in_minors',
+        'meta_data',
     ];
 
     /**
@@ -31,10 +31,9 @@ class Transaction extends Model
     protected function casts(): array
     {
         return [
-            'transaction_date' => 'date',
             'amount' => 'decimal:2',
             'amount_in_minors' => 'integer',
-            'metadata' => 'json',
+            'meta_data' => 'json',
         ];
     }
 
