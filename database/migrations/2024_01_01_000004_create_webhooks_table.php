@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('schema')->nullable();
             $table->enum('status', WebhookStatusEnum::cases())->default(WebhookStatusEnum::Pending->value);
             $table->boolean('has_error')->default(false);
-            $table->longText('payload');
+            $table->longText('payload')->nullable();
             $table->timestamp('processed_at')->nullable();
             $table->timestamp('finalized_at')->nullable();
             $table->timestamps();
